@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<title>Entrenamiento 2026 · primer semestre</title>
+<style>
+  :root{
+    color-scheme: light;
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --baseline:#c3c2b7; --ring:rgba(11,11,11,.10);
+    --fuerza:#2a78d6; --cardio:#008300; --deporte:#e87ba4;
+    --good:#006300;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      color-scheme: dark;
+      --page:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781;
+      --grid:#2c2c2a; --baseline:#383835; --ring:rgba(255,255,255,.10);
+      --fuerza:#3987e5; --cardio:#008300; --deporte:#d55181;
+      --good:#0ca30c;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --baseline:#383835; --ring:rgba(255,255,255,.10);
+    --fuerza:#3987e5; --cardio:#008300; --deporte:#d55181;
+    --good:#0ca30c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--ink);
+    font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;}
+  .wrap{max-width:920px;margin:0 auto;padding:28px 16px 64px;display:flex;flex-direction:column;gap:28px}
+  header h1{font-size:clamp(26px,5vw,38px);line-height:1.1;margin:6px 0 4px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+  header p{margin:6px 0 0;color:var(--ink-2);max-width:62ch}
+  section{display:flex;flex-direction:column;gap:12px}
+  h2{font-size:19px;margin:0;font-weight:750;letter-spacing:-.01em}
+  h2 small{font-weight:500;color:var(--muted);font-size:13px;margin-left:8px}
+  .card{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:16px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .tile{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:14px 16px}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .tile .v em{font-style:normal;font-size:16px;font-weight:600;color:var(--ink-2)}
+  .tile .l{font-size:13px;color:var(--ink-2);margin-top:2px}
+  .tile .s{font-size:12px;color:var(--muted);margin-top:4px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);align-items:center}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+  svg text{font:12px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--muted)}
+  svg .val{fill:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
+  svg .cat{fill:var(--ink-2)}
+  .tt{position:fixed;pointer-events:none;background:var(--surface);border:1px solid var(--ring);
+      border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.15);
+      opacity:0;transition:opacity .1s;z-index:5;max-width:240px}
+  @media (prefers-reduced-motion:reduce){.tt{transition:none}}
+  .tt b{display:block;margin-bottom:2px}
+  .tt .row{display:flex;justify-content:space-between;gap:14px;color:var(--ink-2)}
+  .tt .row i{font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink)}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:650;padding:8px 10px;border-bottom:1px solid var(--grid)}
+  td{padding:9px 10px;border-bottom:1px solid var(--grid);vertical-align:top}
+  td.num{font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+  .hitos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+  .hitos li{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--grid)}
+  .hitos li:last-child{border-bottom:none}
+  .hitos time{font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;color:var(--ink-2);padding-top:1px}
+  .hitos p{margin:0;font-size:14px}
+  .hitos p b{font-weight:650}
+  .note{font-size:12.5px;color:var(--muted);margin:0}
+  details{font-size:13px;color:var(--ink-2)} summary{cursor:pointer;font-weight:600}
+  details table{margin-top:8px}
+  .scroller{overflow-x:auto}
+  #c-weeks,#c-fuerza{min-width:640px}
+  a{color:var(--fuerza)}
+  :focus-visible{outline:2px solid var(--fuerza);outline-offset:2px}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Rocky · datos del registro Physical OS · 4 ene → 14 jul 2026</div>
+    <h1>Medio año entrenando, cero semanas en blanco</h1>
+    <p>123 sesiones registradas en 192 días. Las 29 semanas del periodo tienen al menos una sesión — la racha que empezó el 4 de enero sigue viva.</p>
+  </header>
+
+  <section>
+    <div class="tiles">
+      <div class="tile"><div class="v">29<em>/29</em></div><div class="l">semanas con entreno</div><div class="s">racha intacta desde el 4-ene</div></div>
+      <div class="tile"><div class="v">123</div><div class="l">sesiones totales</div><div class="s">4,2 de media semanal</div></div>
+      <div class="tile"><div class="v">89</div><div class="l">de fuerza</div><div class="s">PUSH y PULL, 27 cada uno</div></div>
+      <div class="tile"><div class="v">31<em> + 3</em></div><div class="l">cardio + deporte</div><div class="s">73,8 km acumulados</div></div>
+      <div class="tile"><div class="v">≈86<em> h</em></div><div class="l">tiempo registrado</div><div class="s">en las 108 sesiones con duración</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Semana a semana <small>sesiones por tipo</small></h2>
+    <div class="card">
+      <div class="legend" id="lg1"></div>
+      <div class="scroller"><svg id="c-weeks" width="100%" viewBox="0 0 860 240" role="img" aria-label="Sesiones por semana, apiladas por tipo"></svg></div>
+      <p class="note">La semana del 13-jul está a medias (el periodo corta el martes 14). El pico de 5 del 18-may incluye una sesión duplicada en el registro de origen (el PULL del 21-05 está dos veces).</p>
+      <details><summary>Ver como tabla</summary><div class="scroller"><table id="t-weeks"></table></div></details>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fuerza <small>89 sesiones · el corazón del semestre</small></h2>
+    <div class="card">
+      <div class="scroller"><svg id="c-fuerza" width="100%" viewBox="0 0 860 190" role="img" aria-label="Sesiones de fuerza por día de entrenamiento"></svg></div>
+      <p class="note">LEGS baja a propósito: desde el 29-jun la pierna es solo funcional/atlética, una sesión cada 7–10 días (filosofía nueva tras tres lesiones seguidas).</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="grid2">
+      <div class="card">
+        <h2 style="margin-bottom:10px">Cardio <small>31 sesiones</small></h2>
+        <svg id="c-cardio" width="100%" viewBox="0 0 410 230" role="img" aria-label="Sesiones de cardio por tipo"></svg>
+        <p class="note">La cinta andando (12&nbsp;% de inclinación) es el caballo de batalla. Las 2 de Z2 (30-jun y 12-jul) van dentro de «cinta corriendo».</p>
+      </div>
+      <div class="card">
+        <h2 style="margin-bottom:10px">Dónde <small>y deporte</small></h2>
+        <svg id="c-loc" width="100%" viewBox="0 0 410 150" role="img" aria-label="Sesiones por lugar"></svg>
+        <p class="note">Deporte del semestre: 2 partidos de fútbol (28-may y 3-jun), surf en Itacaré (25-mar), un HIIT y un trail. El fútbol de los martes no arrancó hasta mayo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Marcas vigentes <small>verificadas en las notas de sesión, 14-jul</small></h2>
+    <div class="card">
+      <div class="scroller">
+      <table>
+        <thead><tr><th>Ejercicio</th><th>Marca</th><th>Siguiente paso</th></tr></thead>
+        <tbody>
+          <tr><td>Press banca (casa)</td><td class="num">95 kg × 4</td><td>confirmada ×3 sesiones; el 95×6 de junio quedó descartado como error de conteo</td></tr>
+          <tr><td>Dominadas lastradas</td><td class="num">+20 kg × 8·8·8</td><td>forzar la 9ª rep hacia 10/10/10 · PR de agarre BW×16 el 14-jul</td></tr>
+          <tr><td>Remo unilateral en polea</td><td class="num">59 kg × 10 ×3</td><td>subida del 14-jul (venía de 56) — consolidar</td></tr>
+          <tr><td>Press militar barra</td><td class="num">45 kg × 8 ×3</td><td>45×10×3 y saltar a 50</td></tr>
+          <tr><td>Straight-arm pulldown</td><td class="num">47 kg × 14 ×3</td><td>49</td></tr>
+          <tr><td>Curl unilateral polea</td><td class="num">27 kg × 10·10·8</td><td>cerrar 3×10 y pasar a 29</td></tr>
+          <tr><td>Extensión tríceps overhead</td><td class="num">23 kg × 10 ×3</td><td>intento de 25 pendiente</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Desde mediados de mayo hay 25 sesiones con PR cantado en las notas. Ojo al comparar poleas: la de casa (2:1) no es comparable con la del gym.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cuerpo <small>recomposición desde el 26-may</small></h2>
+    <div class="grid2">
+      <div class="card"><svg id="c-peso" width="100%" viewBox="0 0 410 170" role="img" aria-label="Evolución del peso"></svg></div>
+      <div class="card"><svg id="c-cint" width="100%" viewBox="0 0 410 170" role="img" aria-label="Evolución de la cintura"></svg></div>
+    </div>
+    <p class="note">Peso ligeramente arriba con cintura clavada en 86 = músculo sin grasa: la recomp funciona (lectura de la m004). El punto hueco del 21-may se descartó como día seco anómalo. Solo hay 4 mediciones — la m005 tocaba el 14-jul y el plan pide una cadencia semanal: es el agujero a corregir.</p>
+  </section>
+
+  <section>
+    <h2>Hitos del semestre</h2>
+    <div class="card">
+      <ul class="hitos">
+        <li><time>04 ene</time><p><b>Arranca la racha.</b> Primera sesión del año (LEGS) y no se ha soltado desde entonces.</p></li>
+        <li><time>25 mar</time><p><b>Surf en Itacaré (Brasil).</b> La sesión más exótica del registro: ola más larga, 43 m.</p></li>
+        <li><time>may–jun</time><p><b>Tres avisos en la pierna.</b> Aductor derecho (8-may), isquio izquierdo (22-may), tobillo (3-jun). El aductor repite 4 veces y pasa a gestión conservadora.</p></li>
+        <li><time>26 may</time><p><b>Empieza la recomp de 12 semanas.</b> El 14-jul va por el día 51 (semana 8): entreno intacto, dieta estricta con un día libre.</p></li>
+        <li><time>29 jun</time><p><b>Cambio de filosofía en pierna.</b> Nada de hipertrofia ni gemelos: funcional + atlético cada 7–10 días. El aductor supera el test de pliometría y queda al 100&nbsp;% (10-jul).</p></li>
+        <li><time>30 jun</time><p><b>Primera sesión Z2</b> de base aeróbica; la segunda (12-jul) ya muestra mejora: misma zona de pulso, más ritmo.</p></li>
+        <li><time>14 jul</time><p><b>El registro pasa a Rocky.</b> Notion queda como archivo histórico; todo lo nuevo se apunta aquí.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p class="note">Fuente: volcado completo del Notion «Physical OS» (12 bases, verificado 14-jul-2026) + notas de sesión. Sin datos anteriores al 4-ene (no existen). Las horas de jun–jul están infra-contadas (las sesiones de fuerza recientes se registran sin duración); las kcal de Garmin no se muestran por poco fiables. Dashboard preparado por Rocky, 15-jul-2026.</p>
+  </footer>
+</div>
+
+<div class="tt" id="tt"></div>
+
+<script>
+(function(){
+  "use strict";
+  var css = function(n){ return "var("+n+")"; }; // los atributos SVG aceptan var(): el gráfico sigue al tema claro/oscuro incluso ya renderizado
+  var NS = "http://www.w3.org/2000/svg";
+  function el(t,a,parent){ var e=document.createElementNS(NS,t); for(var k in a) e.setAttribute(k,a[k]); if(parent) parent.appendChild(e); return e; }
+
+  // ---------- datos ----------
+  var WEEKS = [ // [etiqueta lunes, fuerza, cardio, deporte]
+    ["29 dic",1,0,0],["5 ene",2,3,0],["12 ene",3,2,0],["19 ene",4,1,0],["26 ene",4,1,0],
+    ["2 feb",4,1,0],["9 feb",3,0,0],["16 feb",4,2,0],["23 feb",3,2,0],
+    ["2 mar",4,2,0],["9 mar",4,1,0],["16 mar",3,0,0],["23 mar",4,0,1],["30 mar",1,0,0],
+    ["6 abr",4,1,0],["13 abr",4,2,0],["20 abr",4,2,0],["27 abr",2,1,0],
+    ["4 may",3,0,0],["11 may",2,1,0],["18 may",5,0,0],["25 may",2,2,1],
+    ["1 jun",3,0,1],["8 jun",3,0,0],["15 jun",3,1,0],["22 jun",2,3,0],["29 jun",3,2,0],
+    ["6 jul",3,1,0],["13 jul",2,0,0]
+  ];
+  var MONTH_AT = {0:"ene",5:"feb",9:"mar",14:"abr",18:"may",22:"jun",27:"jul"}; // índice de semana → etiqueta de mes
+  var FUERZA = [["PUSH",27],["PULL",27],["LEGS",19],["UPPER",16]];
+  var CARDIO = [["Cinta andando",20,42.6],["Cinta corriendo",5,22.1],["Otros (comba, trail)",2,3.1],
+                ["Caminar calle",1,3.0],["Running calle",1,3.0],["HIIT",1,0],["Bici",1,0]];
+  var LOC = [["Gym",72],["Casa",45],["Exterior",6]];
+  var PESO = [["14 may",79.3,false],["21 may",76.8,true],["25 may",79.3,false],["30 jun",80.0,false]];
+  var CINT = [["14 may",86,false],["21 may",85,true],["25 may",86,false],["30 jun",86,false]];
+
+  var C = { fuerza: css("--fuerza"), cardio: css("--cardio"), deporte: css("--deporte") };
+
+  // ---------- tooltip ----------
+  var tt = document.getElementById("tt");
+  function showTT(html, x, y){
+    tt.innerHTML = html; tt.style.opacity = 1;
+    var w = tt.offsetWidth, vw = window.innerWidth;
+    tt.style.left = Math.min(Math.max(8, x - w/2), vw - w - 8) + "px";
+    tt.style.top  = Math.max(8, y - tt.offsetHeight - 12) + "px";
+  }
+  function hideTT(){ tt.style.opacity = 0; }
+
+  // ---------- leyenda ----------
+  var lg = document.getElementById("lg1");
+  [["Fuerza",C.fuerza],["Cardio",C.cardio],["Deporte",C.deporte]].forEach(function(d){
+    var s = document.createElement("span");
+    s.innerHTML = '<i class="sw" style="background:'+d[1]+'"></i>'+d[0];
+    lg.appendChild(s);
+  });
+
+  // ---------- 1: semanas apiladas ----------
+  (function(){
+    var svg = document.getElementById("c-weeks");
+    var W=860,H=240,L=30,R=8,T=14,B=34, iw=W-L-R, ih=H-T-B;
+    var max=6, bw=iw/WEEKS.length;
+    for(var g=0; g<=max; g+=2){
+      var y=T+ih-ih*g/max;
+      el("line",{x1:L,x2:W-R,y1:y,y2:y,stroke:css("--grid"),"stroke-width":1},svg);
+      el("text",{x:L-8,y:y+4,"text-anchor":"end"},svg).textContent=g;
+    }
+    WEEKS.forEach(function(w,i){
+      var x=L+i*bw+2, bwid=bw-4, y=T+ih;
+      var parts=[["fuerza",w[1],C.fuerza],["cardio",w[2],C.cardio],["deporte",w[3],C.deporte]];
+      var top=null;
+      parts.forEach(function(p){
+        if(!p[1]) return;
+        var h=ih*p[1]/max; y-=h;
+        top=el("rect",{x:x,y:y+1,width:bwid,height:Math.max(1,h-2),fill:p[2]},svg);
+      });
+      if(top){ top.setAttribute("rx",3); }
+      if(MONTH_AT[i]!==undefined) el("text",{x:x+bwid/2,y:H-12,"text-anchor":"middle"},svg).textContent=MONTH_AT[i];
+      var hit=el("rect",{x:L+i*bw,y:T,width:bw,height:ih,fill:"transparent"},svg);
+      var tot=w[1]+w[2]+w[3];
+      var html="<b>Semana del "+w[0]+"</b>"
+        +'<span class="row">Fuerza <i>'+w[1]+"</i></span>"
+        +'<span class="row">Cardio <i>'+w[2]+"</i></span>"
+        +(w[3]?'<span class="row">Deporte <i>'+w[3]+"</i></span>":"")
+        +'<span class="row">Total <i>'+tot+"</i></span>";
+      ["pointermove","pointerenter"].forEach(function(ev){ hit.addEventListener(ev,function(e){ showTT(html,e.clientX,e.clientY); }); });
+      hit.addEventListener("pointerleave",hideTT);
+    });
+    el("line",{x1:L,x2:W-R,y1:T+ih,y2:T+ih,stroke:css("--baseline"),"stroke-width":1},svg);
+    // tabla accesible
+    var t=document.getElementById("t-weeks");
+    var rows='<thead><tr><th>Semana</th><th>Fuerza</th><th>Cardio</th><th>Deporte</th></tr></thead><tbody>';
+    WEEKS.forEach(function(w){ rows+='<tr><td>'+w[0]+'</td><td class="num">'+w[1]+'</td><td class="num">'+w[2]+'</td><td class="num">'+w[3]+"</td></tr>"; });
+    t.innerHTML=rows+"</tbody>";
+  })();
+
+  // ---------- barras horizontales genéricas ----------
+  function hbars(svgId, data, color, W, rowH, fmt, R){
+    var svg=document.getElementById(svgId);
+    var L=8, T=8, labelW=150; R=R||70;
+    var max=Math.max.apply(null,data.map(function(d){return d[1];}));
+    data.forEach(function(d,i){
+      var y=T+i*rowH;
+      el("text",{x:L,y:y+rowH/2+4,"class":"cat"},svg).textContent=d[0];
+      var bw=(W-L-R-labelW)*d[1]/max;
+      var r=el("rect",{x:L+labelW,y:y+rowH/2-9,width:Math.max(2,bw),height:18,rx:4,fill:color},svg);
+      el("text",{x:L+labelW+bw+8,y:y+rowH/2+4,"class":"val"},svg).textContent=fmt?fmt(d):d[1];
+      if(d[2]!==undefined){
+        var html="<b>"+d[0]+"</b>"
+          +'<span class="row">Sesiones <i>'+d[1]+"</i></span>"
+          +'<span class="row">Distancia <i>'+(d[2]?d[2].toFixed(1).replace(".",",")+" km":"—")+"</i></span>";
+        ["pointermove","pointerenter"].forEach(function(ev){ r.addEventListener(ev,function(e){ showTT(html,e.clientX,e.clientY); }); });
+        r.addEventListener("pointerleave",hideTT);
+      }
+    });
+  }
+  hbars("c-fuerza",FUERZA,C.fuerza,860,44,function(d){return d[1]+" sesiones";},110);
+  hbars("c-cardio",CARDIO,C.cardio,410,31,function(d){return d[1];});
+  hbars("c-loc",LOC,C.fuerza,410,44,function(d){return d[1];});
+
+  // ---------- líneas de cuerpo ----------
+  function lineChart(svgId, data, title, unit, yMin, yMax, color){
+    var svg=document.getElementById(svgId);
+    var W=410,H=170,L=44,R=16,T=30,B=26, iw=W-L-R, ih=H-T-B;
+    el("text",{x:8,y:16,"class":"val","font-size":"13"},svg).textContent=title;
+    for(var g=yMin;g<=yMax;g+=(yMax-yMin)/2){
+      var y=T+ih-ih*(g-yMin)/(yMax-yMin);
+      el("line",{x1:L,x2:W-R,y1:y,y2:y,stroke:css("--grid"),"stroke-width":1},svg);
+      el("text",{x:L-6,y:y+4,"text-anchor":"end"},svg).textContent=(""+g).replace(".",",");
+    }
+    var pts=data.map(function(d,i){
+      return [L+iw*i/(data.length-1), T+ih-ih*(d[1]-yMin)/(yMax-yMin)];
+    });
+    var solid=data.map(function(d,i){return d[2]?null:pts[i];}).filter(Boolean);
+    el("path",{d:"M"+solid.map(function(p){return p[0]+" "+p[1];}).join(" L "),fill:"none",stroke:color,"stroke-width":2},svg);
+    data.forEach(function(d,i){
+      var p=pts[i];
+      var c=el("circle",{cx:p[0],cy:p[1],r:5,fill:d[2]?css("--surface"):color,stroke:color,"stroke-width":2},svg);
+      el("text",{x:p[0],y:H-8,"text-anchor":i===0?"start":(i===data.length-1?"end":"middle")},svg).textContent=d[0];
+      var lastOrFirst=(i===data.length-1||i===0);
+      if(lastOrFirst) el("text",{x:p[0],y:p[1]-10,"text-anchor":i===0?"start":"end","class":"val"},svg).textContent=(""+d[1]).replace(".",",")+unit;
+      var html="<b>"+d[0]+"</b>"+'<span class="row">'+title+' <i>'+(""+d[1]).replace(".",",")+unit+"</i></span>"+(d[2]?'<span class="row">descartada (día seco anómalo)</span>':"");
+      ["pointermove","pointerenter"].forEach(function(ev){ c.addEventListener(ev,function(e){ showTT(html,e.clientX,e.clientY); }); });
+      c.addEventListener("pointerleave",hideTT);
+    });
+  }
+  lineChart("c-peso",PESO,"Peso"," kg",76,81,C.fuerza);
+  lineChart("c-cint",CINT,"Cintura"," cm",84,87,C.fuerza);
+})();
+</script>
+
+</body>
+</html>
